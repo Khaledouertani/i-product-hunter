@@ -1,0 +1,16 @@
+[project]
+name = "ai-product-hunter"
+version = "0.1.0"
+description = "Outil personnel d'analyse de produits : bénéfice net, verdict et classement."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

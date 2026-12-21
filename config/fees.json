@@ -1,0 +1,10 @@
+{
+  "_avertissement": "CES VALEURS SONT DES EXEMPLES. Remplace-les par les frais officiels de ta plateforme et de ton moyen de paiement avant toute décision.",
+  "platform": "exemple (eBay, valeurs a verifier)",
+  "commission_pct": 0.13,
+  "payment_pct": 0.03,
+  "fixed_fee": 0.30,
+  "returns_provision_pct": 0.03,
+  "min_margin": 0.20,
+  "min_net_profit": 5.0
+}

@@ -1,0 +1,6 @@
+name,buy_price,supplier_shipping,sell_price,sales_observed,competitors,risk,supplier_type,supplier_site,platform,notes
+EXEMPLE FICTIF : accessoire pour animaux,9.00,3.00,30.00,40,12,Moyen,Grossiste,CJ Dropshipping (exemple),eBay,Chiffres inventés pour montrer le calcul
+EXEMPLE FICTIF : gadget de cuisine,6.00,2.50,14.00,25,30,Faible,Grossiste,Exemple,eBay,Marge trop faible
+EXEMPLE FICTIF : lampe LED,12.00,4.00,45.00,60,8,Élevé,Grossiste,Exemple,eBay,Marge correcte mais risque élevé
+EXEMPLE FICTIF : produit acheté chez un détaillant,8.00,2.00,35.00,50,10,Faible,Retailer,Exemple,eBay,Rejeté automatiquement : détaillant
+EXEMPLE FICTIF : produit sans données,5.00,2.00,25.00,,,Moyen,Inconnu,Exemple,eBay,Il manque les ventes et les concurrents

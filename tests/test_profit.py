@@ -71,3 +71,19 @@ def test_low_margin_is_rejected():
 def test_comma_decimal_is_accepted():
     r = analyze_row(row(buy_price="9,00", sell_price="30,00"), FEES)
     assert r.profit.net_profit == pytest.approx(12.0)
+
+
+@pytest.mark.parametrize("risk", ["élevé", "ELEVE", " Élevé "])
+def test_high_risk_spelling_variants(risk):
+    assert analyze_row(row(risk=risk), FEES).verdict == TO_STUDY
+
+
+@pytest.mark.parametrize("supplier", ["retailer", "RETAILER", " Retailer "])
+def test_retailer_spelling_variants(supplier):
+    assert analyze_row(row(supplier_type=supplier), FEES).verdict == REJECT_RULE
+
+
+def test_empty_or_unknown_values_are_never_approved():
+    assert analyze_row(row(risk=""), FEES).verdict == MISSING
+    assert analyze_row(row(risk="xyz"), FEES).verdict == MISSING
+    assert analyze_row(row(supplier_type="xyz"), FEES).verdict == MISSING

@@ -27,7 +27,7 @@ Principe : un écart entre deux prix **ne prouve pas** qu'un produit est rentabl
    | Ordre | Condition | Verdict |
    |---|---|---|
    | 1 | Fournisseur de type `Retailer` | À rejeter : règle plateforme |
-   | 2 | Il manque une donnée (fournisseur inconnu, ventes, concurrents, prix) | Données manquantes |
+   | 2 | Il manque une donnée (fournisseur ou risque inconnu, ventes, concurrents, prix) | Données manquantes |
    | 3 | Marge ≥ seuil **et** bénéfice net ≥ seuil, risque faible ou moyen | À tester |
    | 3 | Idem mais risque élevé | À étudier |
    | 4 | Sinon | À rejeter : marge faible |
@@ -36,7 +36,7 @@ Principe : un écart entre deux prix **ne prouve pas** qu'un produit est rentabl
 
 3. **Programme en ligne de commande** (`src/product_hunter/analyze.py`) : lit un fichier CSV, calcule, classe et exporte le résultat.
 
-4. **Tests automatiques** (`tests/test_profit.py`) : 8 tests. Ils vérifient entre autres l'exemple 30 $ de vente → **12,00 $ de bénéfice net, 40 % de marge** (identique à la fiche tableur d'analyse).
+4. **Tests automatiques** (`tests/test_profit.py`) : 15 tests. Ils vérifient entre autres l'exemple 30 $ de vente → **12,00 $ de bénéfice net, 40 % de marge** (identique à la fiche tableur d'analyse).
 
 ## Structure du projet
 
@@ -99,7 +99,7 @@ Copie `data/products_example.csv` et remplace les lignes. Colonnes :
 | `sell_price` | oui | prix de vente réel sur la plateforme ($) |
 | `sales_observed` | non* | nombre de ventes observées (vraies ventes, pas des annonces) |
 | `competitors` | non* | nombre de vendeurs du même produit |
-| `risk` | non | `Faible`, `Moyen` ou `Élevé` |
+| `risk` | non* | `Faible`, `Moyen` ou `Élevé` |
 | `supplier_type` | non* | `Grossiste`, `Retailer` ou `Inconnu` |
 | `supplier_site`, `platform`, `notes` | non | informations libres |
 
